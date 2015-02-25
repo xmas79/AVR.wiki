@@ -38,12 +38,14 @@ and then the typical following statements would be used to set high/low the CS s
     CS_PORT |= (1 << CS_PIN); // Set high CS
     CS_PORT &= ~(1 << CS_PIN); // Set low
 
-These instructions would be compiled as: 
+These instructions would be compiled as:
+
 1. load 0x01 into one register (say R24)
 2. load CS_PIN value into another register (say R25)
 3. left shifts of the R24 
 4. decrement R25
-5. go to ste 3 until R25 is zero
+5. go to step 3 until R25 is zero
+
 This is quite inefficient. The problem lies in the fact that the code cannot be optimized more than this since the CS_PIN value is only known at runtime. 
 
 Conversely, templates allow both CS_PORT and CS_PIN value to be known at compile time, and the same code can be optimized to simple sbi/cbi instructions, with huge speed/flash gains.
